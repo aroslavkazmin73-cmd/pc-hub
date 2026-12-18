@@ -25,10 +25,11 @@ function render(){
  main.innerHTML=(single?'<a class="back" href="index.html">← В каталог</a>':'')+
  (single||(!q&&!fav&&!filter)?`<section style="--bg:url('${g.shots[0]}')"><div><b>PC　 /　 ${g.genre}　 /　 ${g.year}</b><h1>${g.title}</h1><p>${g.story}</p>
  ${single?`${buttons(g,i)} ${heart(i)}`:`<a class="cta" href="${link(i)}">Об игре　→</a><aside><button data-step="-1" aria-label="Назад">‹</button> ${i+1} / ${catalog.length} <button data-step="1" aria-label="Далее">›</button></aside>`}</div></section>`:'')+
- (single?`<div class="about"><div><h2>Как играется</h2><p>${g.play}</p></div>${video(g)}</div>${fileLinks(g)}<h2>Скриншоты</h2><div class="shots">${g.shots.map((src,n)=>`<button data-shot="${n}"><img src="${src}" alt="${g.title} — кадр ${n+1}"></button>`).join('')}</div>`:'')+
+ (single?`<div class="about"><div><h2>Как играется</h2><p>${g.play}</p></div>${video(g)}</div><h2>Файлы игры</h2>${fileLinks(g)}<div id="folderFiles" aria-live="polite">Проверяем папку…</div><h2>Скриншоты</h2><div class="shots">${g.shots.map((src,n)=>`<button data-shot="${n}"><img src="${src}" alt="${g.title} — кадр ${n+1}"></button>`).join('')}</div>`:'')+
  `<h2>${single?'Другие игры':fav?'Избранное':q?'Поиск':'Каталог игр'} <small>${list.length}</small></h2>`+
  (single?'':`<div class="filters">${['',...new Set(catalog.map(a=>a.genre))].map(v=>`<button data-filter="${v}" aria-pressed="${v===filter}">${v||'Все'}</button>`).join('')}</div>`)+
  '<div class="grid">'+(list.map(j=>{const a=catalog[j];return `<article><a href="${link(j)}"><img loading="lazy" src="${a.cover}" alt=""><strong>${a.title}</strong><small>${a.genre}　·　${a.year}</small></a>${heart(j)}</article>`}).join('')||'<p>Здесь пока пусто. Попробуй другой фильтр или открой каталог.</p>')+'</div>'
+ if(single)loadFolder(idx,g)
 }
 main.onclick=e=>{
  const b=e.target.closest('button');if(!b)return
@@ -59,5 +60,41 @@ getCatalog().then(items=>{
 
 function fileLinks(g){
  const list=(g.files||[]).filter(f=>/^[a-f0-9]{64}$/.test(f.hash)&&typeof f.name==='string'&&Number.isSafeInteger(f.size))
- return list.length?'<h2>Файлы</h2>'+list.map(f=>'<a class="cta" style="margin:5px;overflow-wrap:anywhere" href="attachments/'+f.hash+'.bin" download="'+escapeText(f.name)+'">↓ '+escapeText(f.name)+' · '+Math.ceil(f.size/1024)+' КБ</a>').join(''):''
+ return list.length?list.map(f=>'<a class="cta" style="margin:5px;overflow-wrap:anywhere" href="attachments/'+f.hash+'.bin" download="'+escapeText(f.name)+'">↓ '+escapeText(f.name)+' · '+Math.ceil(f.size/1024)+' КБ</a>').join(''):''
+}
+
+async function loadFolder(i,g){
+ const box=document.getElementById('folderFiles'),dir=gameFolder(i)
+ if(!box)return
+ const base='https://github.com/aroslavkazmin73-cmd/pc-hub/'
+ let files
+ try{
+ const res=await fetch('folder-index.json',{cache:'no-cache'})
+ if(!res.ok)throw Error()
+ const paths=await res.json()
+ files=paths.filter(x=>x.startsWith('/'+dir+'/')).map(x=>({name:x.slice(dir.length+2)}))
+ }catch{}
+ try{
+ const r=await fetch('https://api.github.com/repos/aroslavkazmin73-cmd/pc-hub/contents/'+dir+'?ref=main',{signal:AbortSignal.timeout(6000)})
+ if(!r.ok)throw Error()
+ const live=(await r.json()).filter(f=>f.type==='file')
+ if(files)files.forEach(f=>{f.size=live.find(a=>a.name===f.name)?.size})
+ else files=live
+ }catch{}
+ box.replaceChildren()
+ if(!files){
+ const a=document.createElement('a');a.href=base+'tree/main/'+dir;a.textContent='Открыть папку на GitHub ↗';box.append(a);return
+ }
+ for(const f of files){
+ if(!f.name||/^(\.|_|readme\.md$)|[/\\]/i.test(f.name))continue
+ const a=document.createElement('a')
+ a.href=dir+'/'+encodeURIComponent(f.name);a.download=f.name
+ a.style.cssText='display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px;margin:8px 0;border-radius:14px;background:#162439;overflow-wrap:anywhere'
+ const name=document.createElement('span'),size=document.createElement('small')
+ name.textContent='↓　'+f.name
+ size.style.whiteSpace='nowrap'
+ size.textContent=Number.isFinite(f.size)?(f.size<1024?f.size+' Б':f.size<1048576?Math.ceil(f.size/1024)+' КБ':(f.size/1048576).toFixed(1)+' МБ'):'Скачать'
+ a.append(name,size);box.append(a)
+ }
+ if(!box.childElementCount&&!g.files?.length)box.textContent='Дополнительных файлов пока нет.'
 }

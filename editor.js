@@ -6,6 +6,10 @@ const cache='pcHubEditorV1'
 function pick(i){
  attached=[...(items[i]?.files||[])];drawFiles();index=i;dirty=false;media={}
  el('editor').reset()
+ const folder=el('folderLink')
+ folder.href='https://github.com/aroslavkazmin73-cmd/pc-hub/upload/main/'+gameFolder(i)
+ folder.textContent='Загрузить в '+gameFolder(i)+' ↗'
+ folder.hidden=!items[i]
  el('pick').replaceChildren(...items.map((g,j)=>new Option(g.title,j)))
  if(!items[i])el('pick').add(new Option('Новая игра',i))
  el('pick').value=i

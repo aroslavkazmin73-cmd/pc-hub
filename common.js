@@ -18,3 +18,7 @@ async function getCatalog(){
  if(!r.ok)throw Error('Не удалось открыть каталог.')
  return r.json()
 }
+
+function gameFolder(i){
+ return 'game-files/'+(["far-cry-3","metro-2033","gorebox","black-flag","crysis-3","max-payne-3","skyrim"][i]||'game-'+(i+1))
+}

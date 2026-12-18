@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% assign sep = "" %}{% for f in site.static_files %}{% assign prefix = f.path | slice: 0, 12 %}{% if prefix == "/game-files/" %}{{ sep }}{{ f.path | jsonify }}{% assign sep = "," %}{% endif %}{% endfor %}]
