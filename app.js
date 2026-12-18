@@ -24,14 +24,21 @@ function render(){
  let list=[...catalog.keys()].slice(7).reverse().concat([3,4,5,6,0,1,2]).filter(j=>{const a=catalog[j];return single?i!==j:(!fav||saved.has(j))&&(!filter||filter===a.genre)&&[a.title,a.alias,a.genre].join(' ').toLowerCase().includes(q)})
  main.innerHTML=(single?'<a class="back" href="index.html">← В каталог</a>':'')+
  (single||(!q&&!fav&&!filter)?`<section style="--bg:url('${g.shots[0]}')"><div><b>PC　 /　 ${g.genre}　 /　 ${g.year}</b><h1>${g.title}</h1><p>${g.story}</p>
- ${single?`${buttons(g,i)} ${heart(i)}`:`<a class="cta" href="${link(i)}">Об игре　→</a><aside><button data-step="-1" aria-label="Назад">‹</button> ${i+1} / ${catalog.length} <button data-step="1" aria-label="Далее">›</button></aside>`}</div></section>`:'')+
- (single?`<div class="about"><div><h2>Как играется</h2><p>${g.play}</p></div>${video(g)}</div><h2>Файлы игры</h2>${fileLinks(g)}<div id="folderFiles" aria-live="polite">Проверяем папку…</div><h2>Скриншоты</h2><div class="shots">${g.shots.map((src,n)=>`<button data-shot="${n}"><img src="${src}" alt="${g.title} — кадр ${n+1}"></button>`).join('')}</div>`:'')+
+ ${single?`<footer class="game-actions">${buttons(g,i)}<a class="jump-files" href="#game-files"><span aria-hidden="true">↓</span> Файлы игры</a>${heart(i)}</footer>`:`<a class="cta" href="${link(i)}">Об игре　→</a><aside><button data-step="-1" aria-label="Назад">‹</button> ${i+1} / ${catalog.length} <button data-step="1" aria-label="Далее">›</button></aside>`}</div></section>`:'')+
+ (single?`<div class="about"><div><h2>Как играется</h2><p>${g.play}</p></div>${video(g)}</div><h2 id="game-files" tabindex="-1">Файлы игры</h2>${fileLinks(g)}<div id="folderFiles" aria-live="polite">Проверяем папку…</div><h2>Скриншоты</h2><div class="shots">${g.shots.map((src,n)=>`<button data-shot="${n}"><img src="${src}" alt="${g.title} — кадр ${n+1}"></button>`).join('')}</div>`:'')+
  `<h2>${single?'Другие игры':fav?'Избранное':q?'Поиск':'Каталог игр'} <small>${list.length}</small></h2>`+
  (single?'':`<div class="filters">${['',...new Set(catalog.map(a=>a.genre))].map(v=>`<button data-filter="${v}" aria-pressed="${v===filter}">${v||'Все'}</button>`).join('')}</div>`)+
  '<div class="grid">'+(list.map(j=>{const a=catalog[j];return `<article><a href="${link(j)}"><img loading="lazy" src="${a.cover}" alt=""><strong>${a.title}</strong><small>${a.genre}　·　${a.year}</small></a>${heart(j)}</article>`}).join('')||'<p>Здесь пока пусто. Попробуй другой фильтр или открой каталог.</p>')+'</div>'
  if(single)loadFolder(idx,g)
 }
 main.onclick=e=>{
+ if(e.target.closest('.jump-files')){
+  e.preventDefault()
+  const heading=document.getElementById('game-files')
+  heading.focus({preventScroll:true})
+  heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  return
+ }
  const b=e.target.closest('button');if(!b)return
  const d=b.dataset
  if('shot'in d)return show(+d.shot)

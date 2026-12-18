@@ -1,5 +1,14 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PC HUB — Игры</title>
 <link rel="stylesheet" href="styles.css?v=10">
-<header><nav><a href="index.html" class="brand">PC<span>HUB</span></a><a href="index.html" id="all">Каталог</a><a href="index.html#favorites" id="fav">Избранное</a><input type="search" placeholder="Поиск игр…" aria-label="Поиск игр"></nav></header>
-<main>Загрузка…</main><div style="text-align:center;padding:24px"><a href="admin.html">⚙ Управление каталогом</a></div><script src="common.js?v=15"></script><script src="games.js"></script><script src="app.js?v=15"></script></html>
+<style>
+.game-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px;padding:0}
+.game-actions .cta{margin:0!important}
+.jump-files{display:inline-flex;align-items:center;gap:9px;border-radius:12px;background:#102746;border:1px solid #4e83bf;color:#e2f3ff;font-weight:650;padding:0 16px;height:48px;white-space:nowrap}
+.jump-files span{color:#87dfff;font-size:24px;line-height:1}
+.jump-files:hover,.jump-files:focus-visible{background:#1b4775;color:white;border-color:#83dfff}
+#game-files{scroll-margin-top:24px}
+#game-files:focus{color:#84d9ff;outline:none}
+@media(max-width:510px){.game-actions{gap:7px}.game-actions .cta,.jump-files{font-size:14px;padding:0 12px;display:inline-flex;align-items:center;height:45px}}
+</style><header><nav><a href="index.html" class="brand">PC<span>HUB</span></a><a href="index.html" id="all">Каталог</a><a href="index.html#favorites" id="fav">Избранное</a><input type="search" placeholder="Поиск игр…" aria-label="Поиск игр"></nav></header>
+<main>Загрузка…</main><div style="text-align:center;padding:24px"><a href="admin.html">⚙ Управление каталогом</a></div><script src="common.js?v=15"></script><script src="games.js"></script><script src="app.js?v=16"></script></html>
 
