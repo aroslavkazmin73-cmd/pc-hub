@@ -13,6 +13,10 @@
 <label>Как играется<textarea id="play" required rows="4"></textarea></label></section>
 <section><h2>Сайты и видео</h2><label>Официальные страницы · по одной ссылке на строку<textarea id="links" rows="3" placeholder="https://store.steampowered.com/app/…"></textarea></label><small>Steam, GOG, Epic Games, Ubisoft, EA, Rockstar, Xbox, Microsoft Store, Flathub или GitHub Releases. Кнопки появятся в указанном порядке. Первая ссылка заменяет прежнюю кнопку скачивания.</small>
 <label>Обзор на YouTube<input id="video" placeholder="https://youtu.be/…"></label></section>
+<section><h2>Файлы игры</h2>
+<p>Перетащите файлы сюда или выберите сразу несколько. Любой формат, до 20 МБ каждый.</p>
+<label id="drop" style="display:block;padding:16px;border:2px dashed #5386be;border-radius:14px;cursor:pointer">Добавить файлы<input id="attach" type="file" multiple></label>
+<div id="attached"></div><small>Вложения хранятся в этом браузере до публикации. После публикации через ключ GitHub они станут общедоступны. Добавляйте только материалы, которые разрешено распространять. Удаление из карточки не удаляет файлы из истории GitHub.</small></section>
 <section><h2>Обложка и скриншоты</h2><p>Выберите файлы или вставьте прямые HTTPS-ссылки. Новые файлы заменяют соответствующие изображения.</p>
 <div id="preview"></div><label>Обложка<input id="cover"><input type="file" accept="image/jpeg,image/png,image/webp" id="poster"></label>
 <label>Скриншоты · по одному на строку<textarea id="shots" rows="3"></textarea><input type="file" multiple accept="image/jpeg,image/png,image/webp" id="photos"></label>
@@ -20,6 +24,6 @@
 <details><summary>Опубликовать на GitHub</summary>
 <p>Сначала сохраните карточки. Публикуется весь сохранённый каталог. Для прямой публикации используйте fine-grained token только для pc-hub с правом Contents — Read and write. Ключ отправляется только в GitHub и не сохраняется редактором.</p>
 <input id="key" aria-label="Ключ GitHub" type="password" autocomplete="off" placeholder="Ключ GitHub"><button class="blue" id="publish">Опубликовать каталог</button>
-<p>Без ключа скачайте catalog.json и загрузите его в <a href="https://github.com/aroslavkazmin73-cmd/pc-hub/upload/main" target="_blank" rel="noopener">корень репозитория</a>, затем нажмите Commit changes.</p>
+<p>Без ключа для карточек без новых вложений скачайте catalog.json и загрузите его в <a href="https://github.com/aroslavkazmin73-cmd/pc-hub/upload/main" target="_blank" rel="noopener">корень репозитория</a>, затем нажмите Commit changes.</p>
 <button id="export">Скачать catalog.json</button> <button id="reset">Сбросить черновик</button></details></div></main>
-<script src="common.js?v=12"></script><script src="editor.js?v=12"></script></html>
+<script src="common.js?v=14"></script><script src="editor.js?v=14"></script></html>

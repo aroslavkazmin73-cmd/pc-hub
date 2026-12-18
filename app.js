@@ -25,7 +25,7 @@ function render(){
  main.innerHTML=(single?'<a class="back" href="index.html">← В каталог</a>':'')+
  (single||(!q&&!fav&&!filter)?`<section style="--bg:url('${g.shots[0]}')"><div><b>PC　 /　 ${g.genre}　 /　 ${g.year}</b><h1>${g.title}</h1><p>${g.story}</p>
  ${single?`${buttons(g,i)} ${heart(i)}`:`<a class="cta" href="${link(i)}">Об игре　→</a><aside><button data-step="-1" aria-label="Назад">‹</button> ${i+1} / ${catalog.length} <button data-step="1" aria-label="Далее">›</button></aside>`}</div></section>`:'')+
- (single?`<div class="about"><div><h2>Как играется</h2><p>${g.play}</p></div>${video(g)}</div><h2>Скриншоты</h2><div class="shots">${g.shots.map((src,n)=>`<button data-shot="${n}"><img src="${src}" alt="${g.title} — кадр ${n+1}"></button>`).join('')}</div>`:'')+
+ (single?`<div class="about"><div><h2>Как играется</h2><p>${g.play}</p></div>${video(g)}</div>${fileLinks(g)}<h2>Скриншоты</h2><div class="shots">${g.shots.map((src,n)=>`<button data-shot="${n}"><img src="${src}" alt="${g.title} — кадр ${n+1}"></button>`).join('')}</div>`:'')+
  `<h2>${single?'Другие игры':fav?'Избранное':q?'Поиск':'Каталог игр'} <small>${list.length}</small></h2>`+
  (single?'':`<div class="filters">${['',...new Set(catalog.map(a=>a.genre))].map(v=>`<button data-filter="${v}" aria-pressed="${v===filter}">${v||'Все'}</button>`).join('')}</div>`)+
  '<div class="grid">'+(list.map(j=>{const a=catalog[j];return `<article><a href="${link(j)}"><img loading="lazy" src="${a.cover}" alt=""><strong>${a.title}</strong><small>${a.genre}　·　${a.year}</small></a>${heart(j)}</article>`}).join('')||'<p>Здесь пока пусто. Попробуй другой фильтр или открой каталог.</p>')+'</div>'
@@ -56,3 +56,8 @@ getCatalog().then(items=>{
  })
  render()
 }).catch(()=>{main.textContent='Каталог временно недоступен. Обновите страницу.'})
+
+function fileLinks(g){
+ const list=(g.files||[]).filter(f=>/^[a-f0-9]{64}$/.test(f.hash)&&typeof f.name==='string'&&Number.isSafeInteger(f.size))
+ return list.length?'<h2>Файлы</h2>'+list.map(f=>'<a class="cta" style="margin:5px;overflow-wrap:anywhere" href="attachments/'+f.hash+'.bin" download="'+escapeText(f.name)+'">↓ '+escapeText(f.name)+' · '+Math.ceil(f.size/1024)+' КБ</a>').join(''):''
+}

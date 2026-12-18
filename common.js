@@ -10,7 +10,7 @@ function validate(g){
  if(!g.shots.length)throw Error('Нужен хотя бы один скриншот.')
  for(const s of [g.cover,...g.shots])if(!/^(https:\/\/[^\s"'<>\\()]+|games\/[\w.%()-]+|data:image\/(webp|jpeg|png);base64,[a-zA-Z0-9+/=]+)$/.test(s))throw Error('Выберите изображение или укажите прямой HTTPS-адрес без пробелов и скобок.')
  g.links.forEach(sourceLabel)
- if(!g.links.length&&![220240,43110,2027330].includes(g.id))throw Error('Укажите хотя бы один источник.')
+ if(!g.files?.length&&!g.links.length&&![220240,43110,2027330].includes(g.id))throw Error('Укажите хотя бы один источник.')
  return g
 }
 async function getCatalog(){
