@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Редактор · PC HUB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f1c;color:#f1f6ff;font:16px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:28px 5%}a,summary{color:#84caff;cursor:pointer}h1{font-size:clamp(26px,5vw,40px);letter-spacing:-.045em;margin:18px 0}section,details{border:1px solid #283649;background:#111c2c;padding:22px;border-radius:18px;margin:16px 0}label{display:block;margin:12px 0;font-weight:600}input,select,textarea,button{font:inherit;color:inherit;padding:11px;border-radius:10px;border:1px solid #364963;background:#091321;width:100%;margin:5px 0}textarea{resize:vertical}button{width:auto;background:#233750;cursor:pointer;padding:11px 18px;font-weight:600}button:hover{border-color:#8bccff}.blue{background:#2365db}small,p{color:#b6c8df;font-weight:400}#msg{position:sticky;top:0;padding:12px;background:#142947;color:#9cddff;border-radius:10px;z-index:2}.row{display:flex;align-items:center;gap:12px}.row>*{flex:1;min-width:0}.row button{flex:none}#preview{display:flex;gap:10px;overflow:auto}img{width:170px;height:98px;object-fit:cover;border-radius:10px}h2{margin:0;font-size:20px}input[type=file]{font-size:14px}summary{font-weight:600}@media(max-width:600px){.row{display:block}section,details{padding:14px}}
+</style><main><a href="index.html">← PC HUB</a><h1>Управление каталогом</h1>
+<div id="msg" role="status">Загрузка…</div>
+<div id="panel" hidden>
+<div class="row"><select id="pick" aria-label="Игра"></select><button id="add">＋ Новая игра</button></div>
+<form id="editor"><section><h2>Карточка игры</h2>
+<label>Название<input id="title" required maxlength="100"></label>
+<div class="row"><label>Жанр<input id="genre" required maxlength="42"></label><label>Год<input id="year" type="number" min="1900" max="2100" required></label></div>
+<label>Также искать по словам<input id="alias"></label>
+<label>Описание<textarea id="story" required rows="4"></textarea></label>
+<label>Как играется<textarea id="play" required rows="4"></textarea></label></section>
+<section><h2>Сайты и видео</h2><label>Официальные страницы · по одной ссылке на строку<textarea id="links" rows="3" placeholder="https://store.steampowered.com/app/…"></textarea></label><small>Steam, GOG, Epic Games, Ubisoft, EA, Rockstar, Xbox, Microsoft Store, Flathub или GitHub Releases. Кнопки появятся в указанном порядке. Первая ссылка заменяет прежнюю кнопку скачивания.</small>
+<label>Обзор на YouTube<input id="video" placeholder="https://youtu.be/…"></label></section>
+<section><h2>Обложка и скриншоты</h2><p>Выберите файлы или вставьте прямые HTTPS-ссылки. Новые файлы заменяют соответствующие изображения.</p>
+<div id="preview"></div><label>Обложка<input id="cover"><input type="file" accept="image/jpeg,image/png,image/webp" id="poster"></label>
+<label>Скриншоты · по одному на строку<textarea id="shots" rows="3"></textarea><input type="file" multiple accept="image/jpeg,image/png,image/webp" id="photos"></label>
+</section><button class="blue">Сохранить черновик</button></form>
+<details><summary>Опубликовать на GitHub</summary>
+<p>Сначала сохраните карточки. Публикуется весь сохранённый каталог. Для прямой публикации используйте fine-grained token только для pc-hub с правом Contents — Read and write. Ключ отправляется только в GitHub и не сохраняется редактором.</p>
+<input id="key" aria-label="Ключ GitHub" type="password" autocomplete="off" placeholder="Ключ GitHub"><button class="blue" id="publish">Опубликовать каталог</button>
+<p>Без ключа скачайте catalog.json и загрузите его в <a href="https://github.com/aroslavkazmin73-cmd/pc-hub/upload/main" target="_blank" rel="noopener">корень репозитория</a>, затем нажмите Commit changes.</p>
+<button id="export">Скачать catalog.json</button> <button id="reset">Сбросить черновик</button></details></div></main>
+<script src="common.js?v=12"></script><script src="editor.js?v=12"></script></html>
